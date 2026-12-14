@@ -1,0 +1,73 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Resilience Dynamics: Functional Capability and Recovery Dynamics under Function-Level Dependency Failure"
+version: 0.3.0-pilot
+doi: 10.5281/zenodo.25125811
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25125811
+    description: Version 0.3.0 DOI
+  - type: doi
+    value: 10.5281/zenodo.25125810
+    description: All versions DOI (concept DOI)
+identifiers:
+  - type: doi
+    value: 10.6084/m9.figshare.35306992
+    description: Figshare DOI (full deposit)
+  - type: doi
+    value: 10.17605/OSF.IO/63DPB
+    description: OSF Preregistration DOI
+    description: Figshare DOI (full deposit)
+url: "https://doi.org/10.5281/zenodo.25125811"
+repository-code: "https://github.com/gitdeeper16/ResilienceDynamics"
+license: CC-BY-4.0
+date-released: "2026-12-13"
+authors:
+  - family-names: Baladi
+    given-names: Samir
+    orcid: "https://orcid.org/0009-0003-8903-0029"
+    affiliation: "Ronin Institute / Rite of Renaissance"
+    email: gitdeeper@gmail.com
+keywords:
+  - resilience
+  - functional capability
+  - dependency failure
+  - recovery dynamics
+  - function-level failure
+  - pre-experiment
+  - pilot experiment
+abstract: >
+  A research project on how functional capability evolves when dependencies
+  fail at the function level rather than at the component level, and how
+  recovery order modulates the resulting capability trajectory. Version
+  0.3.0-pilot includes a formal model, eight scenarios (S1-S8), a generalized
+  JSON-loaded implementation, 39 automated tests (97% coverage), a pilot
+  experiment with results and report, and three figures. The hand-derived
+  values match the automated output row-by-row.
+preferred-citation:
+  type: software
+  title: "Resilience Dynamics: Functional Capability and Recovery Dynamics under Function-Level Dependency Failure"
+  year: 2026
+  version: 0.3.0-pilot
+  doi: 10.5281/zenodo.25125811
+  url: "https://doi.org/10.5281/zenodo.25125811"
+  authors:
+    - family-names: Baladi
+      given-names: Samir
+      orcid: "https://orcid.org/0009-0003-8903-0029"
+      affiliation: "Ronin Institute / Rite of Renaissance"
+  license: CC-BY-4.0
+  repository-code: "https://github.com/gitdeeper16/ResilienceDynamics"
+references:
+  - type: software
+    title: "CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis"
+    year: 2026
+    doi: 10.5281/zenodo.25034665
+    url: "https://doi.org/10.5281/zenodo.25034665"
+    authors:
+      - family-names: Baladi
+        given-names: Samir
+        orcid: "https://orcid.org/0009-0003-8903-0029"
+        affiliation: "Ronin Institute / Rite of Renaissance"
+    notes: "Related work. The static dependency-structure measurement question that this project does not re-ask."

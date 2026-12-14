@@ -1,0 +1,28 @@
+
+\thispagestyle{fancy}
+\begin{center}
+{\color{navy}\rule{\linewidth}{1.2pt}}\\[10pt]
+{\LARGE\bfseries\color{navy} Resilience Dynamics: Functional Capability and Recovery Dynamics under Function-Level Dependency Failure\par}
+\vspace{6pt}{\color{navy}\rule{\linewidth}{0.5pt}}\\[14pt]
+{\Large\textbf{Samir Baladi}}\\[3pt]
+Principal Investigator, Lead Developer\\
+Interdisciplinary AI Researcher\\
+Ronin Institute / Rite of Renaissance\\
+Email: gitdeeper@gmail.com\\
+ORCID: 0009-0003-8903-0029\\[10pt]
+\begin{tabular}{rl}
+\textbf{DOI:} & \href{https://doi.org/10.5281/zenodo.25125811}{10.5281/zenodo.25125811}\\
+\textbf{License:} & CC BY 4.0\\
+\textbf{Date:} & December 2026\\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\begin{center}\textbf{Abstract}\end{center}
+\begin{quote}\small\noindent
+Availability metrics describe the state of components, yet the question that matters after a failure is what a system can still do, and when it can do it again. This paper presents a discrete-time model in which components depend on specific functions of dependencies, so that failure occurs at the function level. A component is ready only when its mandatory functions are available and it has been re-initialized since its last loss. Requirements are satisfied by conjunctions of readiness and function availability, with alternatives that can absorb a lost function. Capability is the fraction of requirements satisfied at each step. Five metrics summarize the capability path: the path itself, maximum loss, cumulative loss, recovery time and recovery completeness. A pilot of eight constructed scenarios, each starting and ending at full capability, yields cumulative losses from 0.75 to 3.75 and recovery times of three or four steps. Five observations follow: availability is not recovery; function-level failure propagates through conjunction and is absorbed by alternatives; reordering identical events changed cumulative loss by 0.25; simultaneous and sequential failure of the same dependencies differ; and the model scales without semantic change. All values were derived by hand and independently re-derived by an implementation; this agreement checks arithmetic, not the world. The results describe the model on constructed scenarios, not real systems.
+\end{quote}
+\vspace{2pt}\noindent\small\textbf{Keywords:} resilience; function-level dependency failure; capability; recovery dynamics; re-initialization; recovery order.
+\normalsize
+\newpage
+\tableofcontents
+\newpage

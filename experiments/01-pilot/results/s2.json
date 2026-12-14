@@ -1,0 +1,168 @@
+{
+  "name": "S2",
+  "description": "Single-function failure: f2b fails at t=1, returns at t=3; c2 re-inits at t=4. c3 is never affected.",
+  "components": [
+    "c1",
+    "c2",
+    "c3"
+  ],
+  "requirements": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+  ],
+  "dependencies": {
+    "d1": [
+      "f1"
+    ],
+    "d2": [
+      "f2a",
+      "f2b"
+    ],
+    "d3": [
+      "f3"
+    ]
+  },
+  "T": 5,
+  "capability": [
+    1.0,
+    0.75,
+    0.75,
+    0.75,
+    1.0,
+    1.0
+  ],
+  "rows": [
+    {
+      "t": 0,
+      "available": [
+        "f1",
+        "f2a",
+        "f2b",
+        "f3"
+      ],
+      "u": [
+        "1",
+        "1",
+        "1"
+      ],
+      "s": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "capability": 1.0
+    },
+    {
+      "t": 1,
+      "available": [
+        "f1",
+        "f2a",
+        "f3"
+      ],
+      "u": [
+        "1",
+        "0",
+        "1"
+      ],
+      "s": [
+        "1",
+        "0",
+        "1",
+        "1"
+      ],
+      "capability": 0.75
+    },
+    {
+      "t": 2,
+      "available": [
+        "f1",
+        "f2a",
+        "f3"
+      ],
+      "u": [
+        "1",
+        "0",
+        "1"
+      ],
+      "s": [
+        "1",
+        "0",
+        "1",
+        "1"
+      ],
+      "capability": 0.75
+    },
+    {
+      "t": 3,
+      "available": [
+        "f1",
+        "f2a",
+        "f2b",
+        "f3"
+      ],
+      "u": [
+        "1",
+        "0",
+        "1"
+      ],
+      "s": [
+        "1",
+        "0",
+        "1",
+        "1"
+      ],
+      "capability": 0.75
+    },
+    {
+      "t": 4,
+      "available": [
+        "f1",
+        "f2a",
+        "f2b",
+        "f3"
+      ],
+      "u": [
+        "1",
+        "1",
+        "1"
+      ],
+      "s": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "capability": 1.0
+    },
+    {
+      "t": 5,
+      "available": [
+        "f1",
+        "f2a",
+        "f2b",
+        "f3"
+      ],
+      "u": [
+        "1",
+        "1",
+        "1"
+      ],
+      "s": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "capability": 1.0
+    }
+  ],
+  "metrics": {
+    "sum_loss": 0.75,
+    "max_loss": 0.25,
+    "recovery_time": 3,
+    "recovery_completeness": 1.0
+  }
+}

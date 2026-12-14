@@ -1,0 +1,25 @@
+{
+  "name": "S2",
+  "description": "Single-function failure: f2b fails at t=1, returns at t=3; c2 re-inits at t=4. c3 is never affected.",
+  "components": ["c1", "c2", "c3"],
+  "dependencies": {"d1": ["f1"], "d2": ["f2a", "f2b"], "d3": ["f3"]},
+  "requirements": {
+    "r1": {"kind": "atom", "component": "c1", "functions": ["f1"]},
+    "r2": {"kind": "atom", "components": ["c1", "c2"], "functions": ["f1", "f2a", "f2b"]},
+    "r3": {"kind": "atom", "component": "c3", "functions": ["f2a"]},
+    "r4": {"kind": "or", "component": "c3", "alternatives": [["f3"], ["f2b"]]}
+  },
+  "mandatory": {
+    "c1": [["d1", "f1"]],
+    "c2": [["d1", "f1"], ["d2", "f2a"], ["d2", "f2b"]],
+    "c3": [["d2", "f2a"]]
+  },
+  "events": [
+    {"t": 0, "op": "noop"},
+    {"t": 1, "op": "fail_function", "target": "f2b"},
+    {"t": 2, "op": "noop"},
+    {"t": 3, "op": "return_function", "target": "f2b"},
+    {"t": 4, "op": "reinit", "target": "c2"},
+    {"t": 5, "op": "noop"}
+  ]
+}

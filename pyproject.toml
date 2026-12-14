@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resilience-dynamics"
+version = "0.3.0"
+description = "Functional capability and recovery dynamics under function-level dependency failure"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Samir Baladi", email = "gitdeeper@gmail.com" }
+]
+keywords = [
+    "resilience",
+    "functional capability",
+    "dependency failure",
+    "recovery dynamics",
+    "function-level failure",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "black>=24.4.2",
+    "ruff>=0.5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/gitdeeper16/ResilienceDynamics"
+Repository = "https://github.com/gitdeeper16/ResilienceDynamics"
+Changelog = "https://github.com/gitdeeper16/ResilienceDynamics/blob/main/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/gitdeeper16/ResilienceDynamics/issues"
+DOI = "https://doi.org/10.5281/zenodo.25125811"
+Figshare = "https://doi.org/10.6084/m9.figshare.35306992"
+OSF = "https://doi.org/10.17605/OSF.IO/63DPB"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["resilience_dynamics*"]
+
+[tool.setuptools.package-data]
+resilience_dynamics = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=src/resilience_dynamics --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["src/resilience_dynamics"]
+omit = ["tests/*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]

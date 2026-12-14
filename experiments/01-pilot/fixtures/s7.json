@@ -1,0 +1,34 @@
+{
+  "name": "S7",
+  "description": "Scaled model: 5 components, 6 requirements, 4 dependencies. d2 fails at t=1, returns at t=3. c2, c3, c4 re-init at t=4, c5 at t=5.",
+  "components": ["c1", "c2", "c3", "c4", "c5"],
+  "dependencies": {
+    "d1": ["f1"],
+    "d2": ["f2a", "f2b"],
+    "d3": ["f3"],
+    "d4": ["f4"]
+  },
+  "requirements": {
+    "r1": {"kind": "atom", "component": "c1", "functions": ["f1"]},
+    "r2": {"kind": "atom", "components": ["c1", "c2"], "functions": ["f1", "f2a", "f2b"]},
+    "r3": {"kind": "atom", "component": "c3", "functions": ["f2a"]},
+    "r4": {"kind": "or", "component": "c3", "alternatives": [["f3"], ["f2b"]]},
+    "r5": {"kind": "atom", "component": "c4", "functions": ["f2b", "f4"]},
+    "r6": {"kind": "or", "component": "c5", "alternatives": [["f4"], ["f2a"]]}
+  },
+  "mandatory": {
+    "c1": [["d1", "f1"]],
+    "c2": [["d1", "f1"], ["d2", "f2a"], ["d2", "f2b"]],
+    "c3": [["d2", "f2a"]],
+    "c4": [["d2", "f2b"], ["d4", "f4"]],
+    "c5": [["d4", "f4"]]
+  },
+  "events": [
+    {"t": 0, "op": "noop"},
+    {"t": 1, "op": "fail_dependency", "target": "d2"},
+    {"t": 2, "op": "noop"},
+    {"t": 3, "op": "return_dependency", "target": "d2"},
+    {"t": 4, "op": "reinit_multiple", "targets": ["c2", "c3", "c4"]},
+    {"t": 5, "op": "reinit", "target": "c5"}
+  ]
+}

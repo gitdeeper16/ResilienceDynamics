@@ -1,0 +1,164 @@
+{
+  "name": "S5",
+  "description": "Simultaneous failure of d1 and d2 at t=1, simultaneous return at t=3, c1 re-inits at t=4, c2 and c3 at t=5.",
+  "components": [
+    "c1",
+    "c2",
+    "c3"
+  ],
+  "requirements": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+  ],
+  "dependencies": {
+    "d1": [
+      "f1"
+    ],
+    "d2": [
+      "f2a",
+      "f2b"
+    ],
+    "d3": [
+      "f3"
+    ]
+  },
+  "T": 5,
+  "capability": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.25,
+    1.0
+  ],
+  "rows": [
+    {
+      "t": 0,
+      "available": [
+        "f1",
+        "f2a",
+        "f2b",
+        "f3"
+      ],
+      "u": [
+        "1",
+        "1",
+        "1"
+      ],
+      "s": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "capability": 1.0
+    },
+    {
+      "t": 1,
+      "available": [
+        "f3"
+      ],
+      "u": [
+        "0",
+        "0",
+        "0"
+      ],
+      "s": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "capability": 0.0
+    },
+    {
+      "t": 2,
+      "available": [
+        "f3"
+      ],
+      "u": [
+        "0",
+        "0",
+        "0"
+      ],
+      "s": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "capability": 0.0
+    },
+    {
+      "t": 3,
+      "available": [
+        "f1",
+        "f2a",
+        "f2b",
+        "f3"
+      ],
+      "u": [
+        "0",
+        "0",
+        "0"
+      ],
+      "s": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "capability": 0.0
+    },
+    {
+      "t": 4,
+      "available": [
+        "f1",
+        "f2a",
+        "f2b",
+        "f3"
+      ],
+      "u": [
+        "1",
+        "0",
+        "0"
+      ],
+      "s": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "capability": 0.25
+    },
+    {
+      "t": 5,
+      "available": [
+        "f1",
+        "f2a",
+        "f2b",
+        "f3"
+      ],
+      "u": [
+        "1",
+        "1",
+        "1"
+      ],
+      "s": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "capability": 1.0
+    }
+  ],
+  "metrics": {
+    "sum_loss": 3.75,
+    "max_loss": 1.0,
+    "recovery_time": 4,
+    "recovery_completeness": 1.0
+  }
+}
