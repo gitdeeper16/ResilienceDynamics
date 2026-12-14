@@ -274,6 +274,18 @@ All figures are stored in `figures/`. The repository contains **6 figures** from
 
 > **Figure 6.** Direct comparisons between scenarios that isolate specific structural features (e.g. S1 vs S4 for reordering, S5 vs S8 for simultaneity).
 
+## Mobile reports view
+
+<p align="center">
+  <a href="figures/site-desktop-v3.png">
+    <img src="figures/site-preview-v3-opt.png" alt="Resilience Dynamics v0.3.0: mobile view" width="320">
+  </a>
+</p>
+
+<p align="center">
+  <em>Resilience Dynamics v0.3.0: pilot experiment reports on mobile. Select the image to open the full desktop page.</em>
+</p>
+
 ## Methodological choices
 
 **Model**
