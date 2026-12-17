@@ -1,0 +1,30 @@
+# Resilience Dynamics — Functional Capability and Recovery Dynamics
+# https://resiliencedynamics.netlify.app
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://resiliencedynamics.netlify.app/sitemap.xml
+
+# Block build artifacts (if any)
+Disallow: /_archive/
+Disallow: /dist/
+Disallow: /tests/
+
+# Block drafts and archives
+Disallow: /docs/drafts/
+Disallow: /data/tranco/
+
+# Block AI crawlers (optional)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /

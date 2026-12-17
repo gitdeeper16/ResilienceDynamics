@@ -1,0 +1,173 @@
+{
+  "name": "Resilience Dynamics",
+  "full_name": "Functional Capability and Recovery Dynamics under Function-Level Dependency Failure",
+  "version": "0.3.0-pilot",
+  "date": "2026-12-13",
+  "author": "Samir Baladi",
+  "affiliation": "Ronin Institute / Rite of Renaissance",
+  "orcid": "0009-0003-8903-0029",
+  "email": "gitdeeper@gmail.com",
+  "website": "https://resiliencedynamics.netlify.app",
+  "github": "https://github.com/gitdeeper16/ResilienceDynamics",
+  "gitlab": "https://gitlab.com/gitdeeper16/ResilienceDynamics",
+  "gitea": "https://gitea.com/gitdeeper16/ResilienceDynamics",
+  "codeberg": "https://codeberg.org/gitdeeper16/ResilienceDynamics",
+  "bitbucket": "https://bitbucket.org/gitdeeper16/ResilienceDynamics",
+  "doi": "10.5281/zenodo.25125811",
+  "doi_figshare": "10.6084/m9.figshare.35306992",
+  "doi_osf": "10.17605/OSF.IO/63DPB",
+  "license": "CC BY 4.0 (docs/paper) + MIT (code)",
+  "status": "v0.3.0-pilot — 39 tests passing — 8 distinct capability paths — 43-page research paper",
+  "research_questions": 5,
+  "modules": 5,
+  "figures": 6,
+  "experiments": 8,
+  "tests": {
+    "total": 39,
+    "passing": 39,
+    "coverage": "97%"
+  },
+  "key_findings": [
+    "O1: Availability is not recovery. A dependency may return while capability remains at its minimum until components are re-initialized.",
+    "O2: Function-level failure propagates through AND-connected requirements but is absorbed by OR-connected requirements.",
+    "O3: Recovery reordering changes cumulative loss even when the event multiset is identical. S1 vs S4: ΔΣ Loss = 0.25.",
+    "O4: Simultaneous failure of two dependencies differs from sequential failure of the same two dependencies in both cumulative loss and trajectory shape.",
+    "O5: The model scales to 5 components and 6 requirements without changing the semantics of readiness or satisfaction."
+  ],
+  "formal_model": {
+    "time": "discrete, t in {0, 1, ..., T}",
+    "components": "C = {c1, c2, ...}",
+    "dependencies": "D = {d1, d2, ...}, each exposing F(d)",
+    "requirements": "R = {r1, r2, ...}, each an atom or an OR-predicate",
+    "mandatory_function_map": "M(c_i) subset of {(d, f) : d in D, f in F(d)}",
+    "component_readiness": "u(c_i, t) = 1 iff all mandatory functions are available and c_i has been re-initialized since its last loss",
+    "requirement_satisfaction": "atom = AND of readiness and function availability; OR = readiness AND at least one alternative fully available",
+    "capability": "Capability(t) = |{r in R : s(r,t) = 1}| / |R|"
+  },
+  "metrics": [
+    "Capability path",
+    "Max capability loss",
+    "Cumulative loss (Σ Loss)",
+    "Recovery time",
+    "Recovery completeness"
+  ],
+  "deferred_metrics": [
+    "Recovery Path Efficiency (defined but not computed)"
+  ],
+  "scenarios_list": [
+    "S1: Shared dependency failure (3c/4r/3d) — Σ Loss 1.25, Recovery 3",
+    "S2: Single-function failure (3c/4r/3d) — Σ Loss 0.75, Recovery 3",
+    "S3: Dependency-first recovery (3c/4r/3d) — Σ Loss 2.25, Recovery 3",
+    "S4: Recovery reordering (3c/4r/3d) — Σ Loss 1.50, Recovery 3",
+    "S5: Simultaneous dependency failure (3c/4r/3d) — Σ Loss 3.75, Recovery 4",
+    "S6: Partial function-level recovery (3c/4r/3d) — Σ Loss 3.00, Recovery 4",
+    "S7: Scaled model (5c/6r/4d) — Σ Loss 2.00, Recovery 3",
+    "S8: Sequential failure across two dependencies (3c/4r/3d) — Σ Loss 3.00, Recovery 4"
+  ],
+  "modules_list": [
+    "__init__",
+    "model",
+    "scenarios",
+    "loader",
+    "derive"
+  ],
+  "figures_list": [
+    "Figure_01_System_Model.png",
+    "Figure_02_Capability_Trajectories.png",
+    "Figure_03_Loss_Comparison.png",
+    "Figure_04_Recovery_Comparison.png",
+    "Figure_05_Availability_vs_Recovery.png",
+    "Figure_06_Paired_Comparisons.png"
+  ],
+  "paper": {
+    "title": "Resilience Dynamics: Functional Capability and Recovery Dynamics under Function-Level Dependency Failure",
+    "pages": 43,
+    "references": 24,
+    "figures": 6,
+    "format": "PDF + Markdown",
+    "file": "papers/02-full-paper/ResilienceDynamics_Paper.pdf"
+  },
+  "reports": [
+    {
+      "id": "01-pilot",
+      "title": "Pilot Experiment — S1-S8",
+      "files": [
+        "s1.json",
+        "s2.json",
+        "s3.json",
+        "s4.json",
+        "s5.json",
+        "s6.json",
+        "s7.json",
+        "s8.json"
+      ],
+      "doi": "10.5281/zenodo.25125811"
+    }
+  ],
+  "releases": [
+    {
+      "version": "0.3.0-pilot",
+      "doi": "10.5281/zenodo.25125811",
+      "date": "2026-12-13",
+      "title": "Pilot experiment, full research paper, OSF preregistration"
+    },
+    {
+      "version": "0.2.0",
+      "doi": "10.5281/zenodo.25125811",
+      "date": "2026-12-12",
+      "title": "Formal model, event tables S1-S4"
+    },
+    {
+      "version": "0.1",
+      "doi": null,
+      "date": "2026-12-12",
+      "title": "Initial hand-derived specification (internal only, rejected)"
+    }
+  ],
+  "related_works": {
+    "cryptodiversity": {
+      "doi": "10.5281/zenodo.25034665",
+      "title": "CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis",
+      "website": "https://cryptodiversity.netlify.app"
+    },
+    "quantguard_part1": {
+      "doi": "10.5281/zenodo.24766430",
+      "title": "QuantGuard Part I: TLS 1.3 handshake measurements"
+    },
+    "quantguard_part2": {
+      "doi": "10.5281/zenodo.24807085",
+      "title": "QuantGuard Part II: QUIC, 0-RTT, side channels"
+    },
+    "chronocert": {
+      "doi": "10.5281/zenodo.24852108",
+      "title": "ChronoCert: Measuring Quantum Exposure of Live TLS Certificate Chains"
+    },
+    "qmigrate": {
+      "doi": "10.5281/zenodo.24949611",
+      "title": "Q-Migrate: Dynamic Rescheduling for Quantum-Safe Data Migration"
+    }
+  },
+  "links": {
+    "github": "https://github.com/gitdeeper16/ResilienceDynamics",
+    "gitlab": "https://gitlab.com/gitdeeper16/ResilienceDynamics",
+    "gitea": "https://gitea.com/gitdeeper16/ResilienceDynamics",
+    "codeberg": "https://codeberg.org/gitdeeper16/ResilienceDynamics",
+    "bitbucket": "https://bitbucket.org/gitdeeper16/ResilienceDynamics",
+    "zenodo": "https://doi.org/10.5281/zenodo.25125811",
+    "figshare": "https://doi.org/10.6084/m9.figshare.35306992",
+    "osf": "https://doi.org/10.17605/OSF.IO/63DPB"
+  },
+  "citation": {
+    "apa": "Baladi, S. (2026). Resilience Dynamics: Functional Capability and Recovery Dynamics under Function-Level Dependency Failure (Version 0.3.0-pilot). Zenodo. https://doi.org/10.5281/zenodo.25125811",
+    "bibtex": "@software{baladi2026resilience, author = {Baladi, Samir}, title = {Resilience Dynamics: Functional Capability and Recovery Dynamics under Function-Level Dependency Failure}, year = {2026}, version = {0.3.0-pilot}, publisher = {Zenodo}, doi = {10.5281/zenodo.25125811}, url = {https://doi.org/10.5281/zenodo.25125811}}"
+  },
+  "verification": {
+    "hand_derivation_first": true,
+    "automated_verification_second": true,
+    "comparison": "row-by-row, exact match, no tolerance",
+    "pytest": "39 passed",
+    "coverage": "97%",
+    "distinct_paths": 8,
+    "total_paths": 8
+  }
+}
