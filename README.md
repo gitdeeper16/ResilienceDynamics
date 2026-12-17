@@ -588,7 +588,8 @@ Zenodo (all versions) 10.5281/zenodo.25125810 Concept DOI
 Figshare 10.6084/m9.figshare.35306992 DOI
 OSF Preregistration 10.17605/OSF.IO/63DPB DOI
 PyPI resilience-dynamics Package
-Website resiliencedynamics.netlify.app Website
+Website (primary) https://gitdeeper16.github.io/ResilienceDynamics/
+Website (backup)  https://resiliencedynamics.netlify.app/
 ORCID 0009-0003-8903-0029 ORCID
 Related: CryptoDiversity 10.5281/zenodo.25034665 Related DOI
 
